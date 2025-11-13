@@ -1,3 +1,15 @@
-git add codemagic.yaml
-git commit -m "Fix: add workflows key"
-git push origin main
+workflows:
+  ios-release:
+    name: iOS Release Build
+
+    environment:
+      flutter: stable
+      xcode: latest
+
+    scripts:
+      - flutter pub get
+      - flutter build ipa --release --no-codesign
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/ios/archive/*.xcarchive
